@@ -1,0 +1,11 @@
+Graph A
+300 regular, number of pairs by common-neighbor count {100: 246078, 110: 130200}
+567 regular, number of pairs by common-neighbor count {366: 246078, 378: 130200}
+edge 0 5, common neighborhood colored in 17 colors
+K4 total 50135680 local frequencies {230735: 279, 231155: 558, 231715: 31}
+Graph B
+300 regular, number of pairs by common-neighbor count {100: 246078, 110: 130200}
+567 regular, number of pairs by common-neighbor count {366: 246078, 378: 130200}
+edge 0 5, common neighborhood colored in 16 colors
+K4 total 50140640 local frequencies {230875: 186, 230935: 372, 230945: 31, 231045: 93, 231535: 186}
+All checks passed.

@@ -1,0 +1,4 @@
+A automorphism order 2790 vertex orbit sizes [31, 279, 558]
+A quotient complement matches supplied donor
+B automorphism order 930 vertex orbit sizes [31, 93, 186, 186, 186, 186]
+B quotient complement matches supplied donor

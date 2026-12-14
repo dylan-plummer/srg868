@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.npy
+note/*.aux
+note/*.log
+note/*.out
+note/build.log

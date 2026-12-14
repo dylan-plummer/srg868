@@ -1,0 +1,54 @@
+== original generator, pair-by-pair check and proof checker (standard library)
+construct.py reproduces all four graph files byte for byte
+Graph A
+300 regular, number of pairs by common-neighbor count {100: 246078, 110: 130200}
+567 regular, number of pairs by common-neighbor count {366: 246078, 378: 130200}
+edge 0 5, common neighborhood colored in 17 colors
+K4 total 50135680 local frequencies {230735: 279, 231155: 558, 231715: 31}
+Graph B
+300 regular, number of pairs by common-neighbor count {100: 246078, 110: 130200}
+567 regular, number of pairs by common-neighbor count {366: 246078, 378: 130200}
+edge 0 5, common neighborhood colored in 16 colors
+K4 total 50140640 local frequencies {230875: 186, 230935: 372, 230945: 31, 231045: 93, 231535: 186}
+All checks passed.
+A quotient and signed identities verified
+B quotient and signed identities verified
+signed support component orders [93, 279, 279] parities [(1, 0, 0), (1, 1, 1)]
+no 31-clique through quotient edge 0,32
+images of 32 after fixing 31 [32, 33, 35, 39, 47]
+four-site dependencies by weight {120: 217}
+more than 2^206 isomorphism classes
+== independent rebuild from the note (Table 1, Lemma 2.1, Proposition 3.1)
+G has 7 orbits on the 651 pairs, of sizes [93, 93, 93, 93, 93, 93, 93]
+A: Q^2, S^2 (7 orbit rows and all rows), G-invariance, A = 2Q + 2S, A^2 = 200I + 10A + 100J; both graph files match
+A: three random switchings A_z are strongly regular
+B: Q^2, S^2 (7 orbit rows and all rows), G-invariance, A = 2Q + 2S, A^2 = 200I + 10A + 100J; both graph files match
+B: three random switchings A_z are strongly regular
+rebuild OK
+== the base graph (Section 3)
+Kovaľ's Definition 2.1 gives an srg(217,66,15,22)
+Q = complement of his graph with layers 2<->3 and 5<->6 exchanged (and not without the exchange)
+== Section 4
+support component of S with 93 pairs: (layer, coordinate) = [(1, 3), (2, 3), (3, 3)]
+support component of S with 279 pairs: (layer, coordinate) = [(0, 1), (0, 2), (0, 3), (1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1)]
+support component of S with 279 pairs: (layer, coordinate) = [(1, 2), (2, 2), (3, 2), (4, 2), (4, 3), (5, 2), (5, 3), (6, 2), (6, 3)]
+|Aut Q| = 930; the setwise stabilizer of U has order 465
+A: |Aut| = 2790, orbits [31, 279, 558], site-preserving subgroup 930 with kernel 2; zero-sum 4-sets 1953; lift structures 3, all over Q; 2-rank 150; K4 50135680, local {230735: 279, 231155: 558, 231715: 31}
+B: |Aut| = 930, orbits [31, 93, 186, 186, 186, 186], site-preserving subgroup 930 with kernel 2; zero-sum 4-sets 217; lift structures 1, all over Q; 2-rank 180; K4 50140640, local {230875: 186, 230935: 372, 230945: 31, 231045: 93, 231535: 186}
+the involution t is an automorphism of A, B, A switched on layer 0 and a random member
+B is isomorphic to A switched on the 31 sites of layer 0, and A is not isomorphic to B
+Kovaľ's graph has exactly 31 seven-cliques, partitioning the sites; in A and B the fibers over each form a coclique of size 28 (the Hoffman bound 868*10/310)
+structure OK
+presolve True: search complete, the only 31-clique of Q is layer 0 (sites 0..30)
+presolve False: search complete, the only 31-clique of Q is layer 0 (sites 0..30)
+sites 0 and 32 are adjacent in Q; their 105 common neighbors have clique number 19
+cliques OK
+== facts (a)-(f) of Section 5
+(a) 217 distinct fiber images, (b) 651 distinct nonzero pair sums; both unchanged by switching
+(c) exactly 217 four-site sets with zero image sum; all are cocliques of Q with 120 odd sites outside
+(d) every coordinate at every site is used by exactly 50 contacts
+(e) parity vectors (components ordered 93, 279, 279): {(0, 1, 0): 124, (1, 1, 1): 93}
+(f) two random members: the 217 fibers are the only zero-sum 4-sets
+(g) (2^217 - 217*4^4*2^97)/(465*4) = 2^206.1389 > 2^206
+count OK
+ALL DONE

@@ -1,0 +1,7 @@
+A quotient and signed identities verified
+B quotient and signed identities verified
+signed support component orders [93, 279, 279] parities [(1, 0, 0), (1, 1, 1)]
+no 31-clique through quotient edge 0,32
+images of 32 after fixing 31 [32, 33, 35, 39, 47]
+four-site dependencies by weight {120: 217}
+more than 2^206 isomorphism classes
