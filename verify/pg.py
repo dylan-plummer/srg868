@@ -30,6 +30,8 @@ def model(C, A, Q, fixed):
     x = [m.NewBoolVar(f'x{v}') for v in range(868)]
     mv = []
     for p in range(217):
+        # m_p = 3 is impossible: three labels take both signs of every coordinate, so all 150 Q-neighbor fibers
+        # would be empty, against sum_{q ~ p} m_q = 20 - 5 m_p = 5.  So m_p is 0, 1, 2 or 4.
         b = {v: m.NewBoolVar('') for v in (0, 1, 2, 4)}
         m.AddExactlyOne(b.values())
         mp = sum(x[4 * p + t] for t in range(4))
@@ -131,10 +133,15 @@ def main():
         print(f'  partner orbit of size {len(cls)} (w = {w}, site {w // 4}): {st}', flush=True)
     full = sorted(4 * p + t for p in range(0, 217, 31) for t in range(4))
     assert sorted([0] + coverable) == full
+    norb, ncov = len(classes), sum(1 for c in classes.values() if c[0] in coverable)
+    assert (norb, ncov) == {'A': (10, 2), 'B': (25, 5)}[v], (norb, ncov)
+    print(f'{v}: {norb} partner orbits, {ncov} of them coverable')
     print(f'{v}: the coverable partners of vertex 0 are the other 27 vertices of the full-site coclique over '
           f'sites 0, 31, ..., 186; so {v} has exactly 31 cocliques of size 28 and is not the complement of the '
           f'point graph of a pg(27,20,18)')
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise RuntimeError('assertions are disabled; run without -O')
     main()

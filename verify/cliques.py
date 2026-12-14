@@ -9,6 +9,8 @@ is a transversal of them.
 Needs numpy, python-igraph, ortools.
 """
 import sys
+if not __debug__:
+    raise RuntimeError('assertions are disabled; run without -O')
 from pathlib import Path
 import numpy as np
 import igraph as ig

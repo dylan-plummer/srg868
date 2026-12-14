@@ -65,4 +65,6 @@ def main():
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise RuntimeError('assertions are disabled; run without -O')
     main()

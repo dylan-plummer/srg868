@@ -1,3 +1,4 @@
+== Proposition 4.5 (no pg(27,20,18))
 A: the only clique of size 31 is D0 = (layer-0 sites, label h_0)
 A: Aut acts transitively on D0
   partner orbit of size 9 (w = 1, site 0): OPTIMAL
@@ -10,6 +11,7 @@ A: Aut acts transitively on D0
   partner orbit of size 90 (w = 138, site 34): INFEASIBLE
   partner orbit of size 90 (w = 146, site 36): INFEASIBLE
   partner orbit of size 90 (w = 186, site 46): INFEASIBLE
+A: 10 partner orbits, 2 of them coverable
 A: the coverable partners of vertex 0 are the other 27 vertices of the full-site coclique over sites 0, 31, ..., 186; so A has exactly 31 cocliques of size 28 and is not the complement of the point graph of a pg(27,20,18)
 B: the only clique of size 31 is D0 = (layer-0 sites, label h_0)
 B: Aut acts transitively on D0
@@ -38,5 +40,11 @@ B: Aut acts transitively on D0
   partner orbit of size 30 (w = 540, site 135): INFEASIBLE
   partner orbit of size 30 (w = 556, site 139): INFEASIBLE
   partner orbit of size 30 (w = 558, site 139): INFEASIBLE
+B: 25 partner orbits, 5 of them coverable
 B: the coverable partners of vertex 0 are the other 27 vertices of the full-site coclique over sites 0, 31, ..., 186; so B has exactly 31 cocliques of size 28 and is not the complement of the point graph of a pg(27,20,18)
-pg exit 0
+exact: a clique of size 31 exists (and is unique) iff z is constant on layer 0
+six pseudo-random members (seed 31): no clique of size 31
+member 0 (seed 7): vertices 0 and 6 are non-adjacent and lie in no coclique of size 28
+member 1 (seed 7): vertices 0 and 138 are non-adjacent and lie in no coclique of size 28
+member 2 (seed 7): vertices 0 and 14 are non-adjacent and lie in no coclique of size 28
+pg_random OK

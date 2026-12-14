@@ -1,3 +1,4 @@
+python 3.12.11 numpy 2.3.5 igraph 1.0.0 ortools 9.15.6755
 == original generator, pair-by-pair check and proof checker (standard library)
 construct.py reproduces all four graph files byte for byte
 Graph A
@@ -21,9 +22,11 @@ more than 2^206 isomorphism classes
 == independent rebuild from the note (Table 1, Lemma 2.1, Proposition 3.1)
 G has 7 orbits on the 651 pairs, of sizes [93, 93, 93, 93, 93, 93, 93]
 A: Q^2, S^2 (7 orbit rows and all rows), G-invariance, A = 2Q + 2S, A^2 = 200I + 10A + 100J; both graph files match
-A: three random switchings A_z are strongly regular
+A: three pseudo-random switchings A_z (seed 868) are strongly regular
 B: Q^2, S^2 (7 orbit rows and all rows), G-invariance, A = 2Q + 2S, A^2 = 200I + 10A + 100J; both graph files match
-B: three random switchings A_z are strongly regular
+B: three pseudo-random switchings A_z (seed 868) are strongly regular
+Remark 3.2: S_B negates the 3720 contacts of the eight {2,3} entries; negating all 3875 {2,3}-contacts fails
+Proposition 3.3: every entry of Table 1 joins two pairs of the same component set
 the opposite rotation on layer 0 does not give S^2 = 5S + 50I
 rebuild OK
 == the base graph (Section 3)
@@ -33,10 +36,11 @@ Q = complement of his graph with layers 2<->3 and 5<->6 exchanged (and not witho
 support component of S with 93 pairs: (layer, coordinate) = [(1, 3), (2, 3), (3, 3)]
 support component of S with 279 pairs: (layer, coordinate) = [(0, 1), (0, 2), (0, 3), (1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1)]
 support component of S with 279 pairs: (layer, coordinate) = [(1, 2), (2, 2), (3, 2), (4, 2), (4, 3), (5, 2), (5, 3), (6, 2), (6, 3)]
+Proposition 3.3: descriptions, 50-regularity and S_c^2 = 5 S_c + 50 I on each component
 |Aut Q| = 930; the setwise stabilizer of U has order 465
-A: |Aut| = 2790, orbits [31, 279, 558], site-preserving subgroup 930 with kernel 2; zero-sum 4-sets 1953; lift structures 3, all over Q; 2-rank 150; K4 50135680, local {230735: 279, 231155: 558, 231715: 31}
-B: |Aut| = 930, orbits [31, 93, 186, 186, 186, 186], site-preserving subgroup 930 with kernel 2; zero-sum 4-sets 217; lift structures 1, all over Q; 2-rank 180; K4 50140640, local {230875: 186, 230935: 372, 230945: 31, 231045: 93, 231535: 186}
-the involution t is an automorphism of A, B, A switched on layer 0 and a random member
+A: |Aut| = 2790, orbits [31, 279, 558], fiber-preserving subgroup 930 with kernel 2 inducing G (465) on the sites; zero-sum 4-sets 1953; lift structures 3, all over Q, one Aut-orbit; 2-rank 150; K4 50135680, local {230735: 279, 231155: 558, 231715: 31}
+B: |Aut| = 930, orbits [31, 93, 186, 186, 186, 186], fiber-preserving subgroup 930 with kernel 2 inducing G (465) on the sites; zero-sum 4-sets 217; lift structures 1, all over Q, one Aut-orbit; 2-rank 180; K4 50140640, local {230875: 186, 230935: 372, 230945: 31, 231045: 93, 231535: 186}
+the involution t is an automorphism of A, B, A switched on layer 0 and a pseudo-random member (seed 4)
 B is isomorphic to A switched on the 31 sites of layer 0, and A is not isomorphic to B
 Kovaľ's graph has exactly 31 seven-cliques, partitioning the sites; in A and B the fibers over each form a coclique of size 28 (the Hoffman bound 868*10/310)
 structure OK
@@ -48,9 +52,60 @@ cliques OK
 (a) 217 distinct fiber images, (b) 651 distinct nonzero pair sums; both unchanged by switching
 (c) exactly 217 four-site sets with zero image sum; all are cocliques of Q with 120 odd sites outside
 (d) every coordinate at every site is used by exactly 50 contacts
-(e) parity vectors (components ordered 93, 279, 279): {(0, 1, 0): 124, (1, 1, 1): 93}
-(f) two random members: the 217 fibers are the only zero-sum 4-sets
-(h) relabeling h -> (-h1,-h2,h3) on U maps A_{z+1_U} onto A_z (three strings z)
-(g) (2^217 - 217*4^4*2^97)/(465*4) = 2^206.1389 > 2^206
+(e) parity vectors (components ordered 93, 279 with layer 0, 279): {(0, 1, 0): 124, (1, 1, 1): 93}
+(f) the setwise stabilizer of U in Aut Q has order 465 and contains tau and mu, so it is G
+two pseudo-random members (seed 206): the 217 fibers are the only zero-sum 4-sets
+factor 4 attained: relabeling h -> (-h1,-h2,h3) on U maps A_{z+1_U} onto A_z (three strings z)
+final inequality: (2^217 - 217*4^4*2^97)/(465*4) = 2^206.1389 > 2^206
 count OK
+== Proposition 4.5 (no pg(27,20,18))
+A: the only clique of size 31 is D0 = (layer-0 sites, label h_0)
+A: Aut acts transitively on D0
+  partner orbit of size 9 (w = 1, site 0): OPTIMAL
+  partner orbit of size 45 (w = 6, site 1): INFEASIBLE
+  partner orbit of size 45 (w = 7, site 1): INFEASIBLE
+  partner orbit of size 45 (w = 14, site 3): INFEASIBLE
+  partner orbit of size 45 (w = 15, site 3): INFEASIBLE
+  partner orbit of size 18 (w = 126, site 31): OPTIMAL
+  partner orbit of size 90 (w = 130, site 32): INFEASIBLE
+  partner orbit of size 90 (w = 138, site 34): INFEASIBLE
+  partner orbit of size 90 (w = 146, site 36): INFEASIBLE
+  partner orbit of size 90 (w = 186, site 46): INFEASIBLE
+A: 10 partner orbits, 2 of them coverable
+A: the coverable partners of vertex 0 are the other 27 vertices of the full-site coclique over sites 0, 31, ..., 186; so A has exactly 31 cocliques of size 28 and is not the complement of the point graph of a pg(27,20,18)
+B: the only clique of size 31 is D0 = (layer-0 sites, label h_0)
+B: Aut acts transitively on D0
+  partner orbit of size 3 (w = 1, site 0): OPTIMAL
+  partner orbit of size 15 (w = 6, site 1): INFEASIBLE
+  partner orbit of size 15 (w = 7, site 1): INFEASIBLE
+  partner orbit of size 15 (w = 14, site 3): INFEASIBLE
+  partner orbit of size 15 (w = 15, site 3): INFEASIBLE
+  partner orbit of size 6 (w = 124, site 31): OPTIMAL
+  partner orbit of size 6 (w = 126, site 31): OPTIMAL
+  partner orbit of size 30 (w = 130, site 32): INFEASIBLE
+  partner orbit of size 30 (w = 138, site 34): INFEASIBLE
+  partner orbit of size 30 (w = 144, site 36): INFEASIBLE
+  partner orbit of size 30 (w = 146, site 36): INFEASIBLE
+  partner orbit of size 30 (w = 152, site 38): INFEASIBLE
+  partner orbit of size 30 (w = 168, site 42): INFEASIBLE
+  partner orbit of size 30 (w = 184, site 46): INFEASIBLE
+  partner orbit of size 30 (w = 186, site 46): INFEASIBLE
+  partner orbit of size 6 (w = 496, site 124): OPTIMAL
+  partner orbit of size 6 (w = 498, site 124): OPTIMAL
+  partner orbit of size 30 (w = 502, site 125): INFEASIBLE
+  partner orbit of size 30 (w = 510, site 127): INFEASIBLE
+  partner orbit of size 30 (w = 516, site 129): INFEASIBLE
+  partner orbit of size 30 (w = 518, site 129): INFEASIBLE
+  partner orbit of size 30 (w = 524, site 131): INFEASIBLE
+  partner orbit of size 30 (w = 540, site 135): INFEASIBLE
+  partner orbit of size 30 (w = 556, site 139): INFEASIBLE
+  partner orbit of size 30 (w = 558, site 139): INFEASIBLE
+B: 25 partner orbits, 5 of them coverable
+B: the coverable partners of vertex 0 are the other 27 vertices of the full-site coclique over sites 0, 31, ..., 186; so B has exactly 31 cocliques of size 28 and is not the complement of the point graph of a pg(27,20,18)
+exact: a clique of size 31 exists (and is unique) iff z is constant on layer 0
+six pseudo-random members (seed 31): no clique of size 31
+member 0 (seed 7): vertices 0 and 6 are non-adjacent and lie in no coclique of size 28
+member 1 (seed 7): vertices 0 and 138 are non-adjacent and lie in no coclique of size 28
+member 2 (seed 7): vertices 0 and 14 are non-adjacent and lie in no coclique of size 28
+pg_random OK
 ALL DONE

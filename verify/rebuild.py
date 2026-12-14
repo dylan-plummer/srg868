@@ -162,19 +162,42 @@ def main():
             z = set(np.nonzero(rng.integers(0, 2, 217))[0].tolist())
             Az = lift(contacts(v, z))
             assert (Az @ Az == 200 * I868 + 10 * Az + 100 * J868).all()
-        print(f'{v}: three random switchings A_z are strongly regular')
+        print(f'{v}: three pseudo-random switchings A_z (seed 868) are strongly regular')
+    # Remark 3.2: S_B negates exactly the 3720 contacts in the G-orbits of the eight {2,3} entries; the 155 further
+    # {2,3}-contacts inside layer 0 (images of the entry 31) keep their sign, and negating them too breaks S^2 = 5S + 50I
+    CA, CB = contacts('A'), contacts('B')
+    diff = {frozenset(k) for k in CA if CA[k][2] != CB[k][2]}
+    allc = {frozenset(k) for k, (a, b, e) in CA.items() if {a, b} == {2, 3}}
+    assert len(diff) == 3720 and len(allc) == 3875 and diff <= allc
+    assert all(k[0] // 31 == 0 and k[1] // 31 == 0 for k in (tuple(x) for x in allc - diff))
+    _, _, S = matrices('A')
+    for k in allc:
+        p, q = tuple(k)
+        a, b, e = CA[(p, q)]
+        S[3 * p + a - 1, 3 * q + b - 1] *= -1
+        S[3 * q + b - 1, 3 * p + a - 1] *= -1
+    assert not (S @ S == 50 * I651 + 5 * S).all()
+    print('Remark 3.2: S_B negates the 3720 contacts of the eight {2,3} entries; negating all 3875 {2,3}-contacts fails')
+    # Proposition 3.3: each table entry joins two pairs of the same component set
+    sets = [{(i, 3) for i in (1, 2, 3)},
+            {(0, 1), (0, 2), (0, 3)} | {(i, 1) for i in range(1, 7)},
+            {(i, 2) for i in range(1, 7)} | {(i, 3) for i in (4, 5, 6)}]
+    for (i, j), row in TABLE.items():
+        for d, e in row.items():
+            a, b = int(e[1]), int(e[2])
+            assert any((i, a) in X and (j, b) in X for X in sets), (i, j, d, e)
+    print('Proposition 3.3: every entry of Table 1 joins two pairs of the same component set')
     # the rotation direction matters: 1 -> 3 -> 2 -> 1 at layer 0 does not give S^2 = 5S + 50I
     global ROT
     keep, ROT = ROT, {1: 3, 3: 2, 2: 1}
-    try:
-        _, _, S = matrices('A')
-        assert not (S @ S == 50 * I651 + 5 * S).all()
-    except SystemExit:
-        pass
+    _, _, S = matrices('A')          # no two contacts collide with this rotation either
+    assert not (S @ S == 50 * I651 + 5 * S).all()
     ROT = keep
     print('the opposite rotation on layer 0 does not give S^2 = 5S + 50I')
     print('rebuild OK')
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise RuntimeError('assertions are disabled; run without -O')
     main()

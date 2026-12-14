@@ -6,10 +6,11 @@
   (c) exactly 217 sets D of four sites have w-sum zero; each is a coclique of Q, and exactly 120 sites
       q (all outside D) have an odd number of neighbors in D;
   (d) each coordinate at each site is used by exactly 50 contacts;
-  (e) the parity vectors of the support components take two values, one on U and one off U;
-  (f) random members have only the 217 fibers as zero-sum 4-sets;
-  (g) the final inequality;
-  (h) the factor 4 of Step 3 is attained (relabeling on U).
+  (e) with the components ordered 93 (coordinate 3 on layers 1-3), 279 (containing layer 0), 279 (the other), the
+      parity vectors are (1,1,1) on U and (0,1,0) off U;
+  (f) the setwise stabilizer of U in Aut Q is G, of order 465;
+  and further: the factor 4 of Step 3 is attained (relabeling on U), pseudo-random members (seed 206) have only
+  the 217 fibers as zero-sum 4-sets, and the final inequality.
 """
 import sys
 from collections import Counter, defaultdict
@@ -78,16 +79,30 @@ def main():
         use[(p, a)] += 1
     assert set(use.values()) == {50} and len(use) == 651
     print('(d) every coordinate at every site is used by exactly 50 contacts')
-    comps = sorted(components(S), key=len)
+    comps = components(S)
+    c93 = next(c for c in comps if len(c) == 93)
+    c0 = next(c for c in comps if len(c) == 279 and 0 in c)          # contains (site 0, coordinate 1)
+    c1 = next(c for c in comps if len(c) == 279 and 0 not in c)
+    comps = [c93, c0, c1]
     lab = {u: k for k, c in enumerate(comps) for u in c}
     par = {p: tuple(Counter(lab[3 * p + a] for a in range(3))[k] % 2 for k in range(3)) for p in range(217)}
     vals = Counter(par.values())
-    assert len(vals) == 2 and {par[p] for p in U} == {(1, 1, 1)} and len({par[p] for p in range(217) if p not in U}) == 1
-    print('(e) parity vectors (components ordered 93, 279, 279):', dict(vals))
+    assert {par[p] for p in U} == {(1, 1, 1)} and {par[p] for p in range(217) if p not in U} == {(0, 1, 0)}
+    print('(e) parity vectors (components ordered 93, 279 with layer 0, 279):', dict(vals))
+    import igraph as ig
+    gQ = ig.Graph.Adjacency(Q.tolist(), mode='undirected')
+    assert gQ.count_automorphisms(color=[1 if p in U else 0 for p in range(217)]) == 465
+    tau = [31 * (q // 31) + (q % 31 + 1) % 31 for q in range(217)]
+    PI = {0: 0, 1: 2, 2: 3, 3: 1, 4: 5, 5: 6, 6: 4}
+    mu = [31 * PI[q // 31] + 7 * (q % 31) % 31 for q in range(217)]
+    for g in (tau, mu):
+        g = np.array(g)
+        assert (Q[np.ix_(g, g)] == Q).all() and {int(g[p]) for p in U} == U
+    print('(f) the setwise stabilizer of U in Aut Q has order 465 and contains tau and mu, so it is G')
     for z in zs[2:]:
         A = lift(contacts('A', z))
         assert len(zero_sum_quads(A)) == 217
-    print('(f) two random members: the 217 fibers are the only zero-sum 4-sets')
+    print('two pseudo-random members (seed 206): the 217 fibers are the only zero-sum 4-sets')
     # the factor 4 of Step 3 is attained: relabeling h -> (-h1,-h2,h3) on U maps A_{z+1_U} onto A_z
     from rebuild import H
     Hl = list(H)
@@ -97,13 +112,15 @@ def main():
         A1 = lift(contacts('A', z))
         A2 = lift(contacts('A', z ^ U))
         assert (A2[np.ix_(P, P)] == A1).all()
-    print('(h) relabeling h -> (-h1,-h2,h3) on U maps A_{z+1_U} onto A_z (three strings z)')
+    print('factor 4 attained: relabeling h -> (-h1,-h2,h3) on U maps A_{z+1_U} onto A_z (three strings z)')
     bad = 217 * 4 ** 4 * 2 ** (217 - 120)
     assert 2 ** 217 - bad > 2 ** 206 * 465 * 4
     import math
-    print(f'(g) (2^217 - 217*4^4*2^97)/(465*4) = 2^{math.log2((2**217 - bad) / 1860):.4f} > 2^206')
+    print(f'final inequality: (2^217 - 217*4^4*2^97)/(465*4) = 2^{math.log2((2**217 - bad) / 1860):.4f} > 2^206')
     print('count OK')
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise RuntimeError('assertions are disabled; run without -O')
     main()
