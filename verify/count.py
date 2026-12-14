@@ -8,7 +8,8 @@
   (d) each coordinate at each site is used by exactly 50 contacts;
   (e) the parity vectors of the support components take two values, one on U and one off U;
   (f) random members have only the 217 fibers as zero-sum 4-sets;
-  (g) the final inequality.
+  (g) the final inequality;
+  (h) the factor 4 of Step 3 is attained (relabeling on U).
 """
 import sys
 from collections import Counter, defaultdict
@@ -87,6 +88,16 @@ def main():
         A = lift(contacts('A', z))
         assert len(zero_sum_quads(A)) == 217
     print('(f) two random members: the 217 fibers are the only zero-sum 4-sets')
+    # the factor 4 of Step 3 is attained: relabeling h -> (-h1,-h2,h3) on U maps A_{z+1_U} onto A_z
+    from rebuild import H
+    Hl = list(H)
+    P = np.array([4 * (v // 4) + Hl.index((-Hl[v % 4][0], -Hl[v % 4][1], Hl[v % 4][2])) if 31 <= v // 4 < 124 else v
+                  for v in range(868)])
+    for z in zs[:3]:
+        A1 = lift(contacts('A', z))
+        A2 = lift(contacts('A', z ^ U))
+        assert (A2[np.ix_(P, P)] == A1).all()
+    print('(h) relabeling h -> (-h1,-h2,h3) on U maps A_{z+1_U} onto A_z (three strings z)')
     bad = 217 * 4 ** 4 * 2 ** (217 - 120)
     assert 2 ** 217 - bad > 2 ** 206 * 465 * 4
     import math

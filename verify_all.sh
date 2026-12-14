@@ -2,6 +2,7 @@
 # Verification for srg(868,300,110,100). Needs Python 3.10+ with numpy, python-igraph and ortools.
 # Usage: ./verify_all.sh (a few minutes). KOVAL=path/to/srg217_66_15_22.g6 also compares the base with
 # Kovaľ's published graph file up to isomorphism. FULL=1 adds construct/audit.py (networkx, pynauty).
+# PG=1 adds Proposition 4.5 (verify/pg.py, CP-SAT on 8 cores, about 30 minutes for both graphs).
 # Every check exits nonzero on failure, so the script stops at the first failed check.
 set -euo pipefail
 PY=${PY:-python3}
@@ -29,4 +30,9 @@ $PY -I structure.py
 $PY -I cliques.py
 echo "== facts (a)-(f) of Section 5"
 $PY -I count.py
+if [ "${PG:-0}" = 1 ]; then
+  echo "== Proposition 4.5 (no pg(27,20,18))"
+  $PY -I pg.py A
+  $PY -I pg.py B
+fi
 echo "ALL DONE"

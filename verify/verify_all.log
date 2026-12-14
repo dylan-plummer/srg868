@@ -24,6 +24,7 @@ A: Q^2, S^2 (7 orbit rows and all rows), G-invariance, A = 2Q + 2S, A^2 = 200I +
 A: three random switchings A_z are strongly regular
 B: Q^2, S^2 (7 orbit rows and all rows), G-invariance, A = 2Q + 2S, A^2 = 200I + 10A + 100J; both graph files match
 B: three random switchings A_z are strongly regular
+the opposite rotation on layer 0 does not give S^2 = 5S + 50I
 rebuild OK
 == the base graph (Section 3)
 Kovaľ's Definition 2.1 gives an srg(217,66,15,22)
@@ -39,9 +40,9 @@ the involution t is an automorphism of A, B, A switched on layer 0 and a random 
 B is isomorphic to A switched on the 31 sites of layer 0, and A is not isomorphic to B
 Kovaľ's graph has exactly 31 seven-cliques, partitioning the sites; in A and B the fibers over each form a coclique of size 28 (the Hoffman bound 868*10/310)
 structure OK
-presolve True: search complete, the only 31-clique of Q is layer 0 (sites 0..30)
-presolve False: search complete, the only 31-clique of Q is layer 0 (sites 0..30)
-sites 0 and 32 are adjacent in Q; their 105 common neighbors have clique number 19
+transversal search: the only coclique of size 31 in K is layer 0 (6054 nodes)
+CP-SAT (presolve True): search complete, the only 31-clique of Q is layer 0
+CP-SAT (presolve False): search complete, the only 31-clique of Q is layer 0
 cliques OK
 == facts (a)-(f) of Section 5
 (a) 217 distinct fiber images, (b) 651 distinct nonzero pair sums; both unchanged by switching
@@ -49,6 +50,7 @@ cliques OK
 (d) every coordinate at every site is used by exactly 50 contacts
 (e) parity vectors (components ordered 93, 279, 279): {(0, 1, 0): 124, (1, 1, 1): 93}
 (f) two random members: the 217 fibers are the only zero-sum 4-sets
+(h) relabeling h -> (-h1,-h2,h3) on U maps A_{z+1_U} onto A_z (three strings z)
 (g) (2^217 - 217*4^4*2^97)/(465*4) = 2^206.1389 > 2^206
 count OK
 ALL DONE

@@ -6,6 +6,7 @@ Anton Kovaľ and Dylan Plummer. Draft, 14 December 2026.
 
 - More than 2^206 pairwise nonisomorphic strongly regular graphs with parameters **(868,300,110,100)**, and as many with the complementary parameters **(868,567,366,378)**. [Brouwer's table](https://aeb.win.tue.nl/graphs/srg/srgtab851-900.html) lists this pair as open (comments "S(2,10,280)?" and "pg(27,20,18)?").
 - None of them is the block graph of a Steiner system S(2,10,280).
+- The two examples have exactly 31 cocliques of size 28, so their complements are not point graphs of a partial geometry pg(27,20,18).
 - Preprint: [`note/srg868.pdf`](note/srg868.pdf).
 
 ## Construction
@@ -47,15 +48,17 @@ In SageMath, `Graph(open("graphs/srg868_300_A.g6").read().strip())` loads the sa
   - `rebuild.py` rebuilds both graphs from Table 1 through Lemma 2.1 and compares them with `graphs/` bit for bit. It checks Proposition 3.1 on the seven orbit rows and on all rows, the G-invariance, and random switchings.
   - `koval.py` rebuilds Kovaľ's graph from his Definition 2.1 and compares it with the complement of Q.
   - `structure.py` checks Proposition 3.3, Table 2, Proposition 4.1 and Remarks 4.2 and 4.4: automorphisms, lift structures, the 2-rank, the K₄ counts, the involution t and B ≅ A switched on layer 0.
-  - `cliques.py` checks Proposition 4.3, the unique 31-clique of Q.
+  - `cliques.py` checks Proposition 4.3, the unique 31-clique of Q (solver-free transversal search, plus CP-SAT).
   - `count.py` checks facts (a)–(f) of Section 5.
+  - `pg.py A|B` checks Proposition 4.5: the only cocliques of size 28 are the 31 full-site ones (CP-SAT; run with `PG=1 ./verify_all.sh`).
 - `note/`: the preprint (`srg868.tex`, `srg868.pdf`; build with `cd note && pdflatex srg868 && pdflatex srg868`).
 
 ## Credit
 
-- The construction is the binary case of A. Kovaľ's hyperplane-slab template. The base graph is from A. Kovaľ, *A strongly regular graph with parameters (217,66,15,22)*, [doi:10.5281/zenodo.23454170](https://doi.org/10.5281/zenodo.23454170).
+- The construction is the binary case of A. Kovaľ's hyperplane-slab template ([srg(217,66,15,22)](https://doi.org/10.5281/zenodo.23454170), [srg(833,416,207,208)](https://doi.org/10.5281/zenodo.23771335)). The base graph is from A. Kovaľ, *A strongly regular graph with parameters (217,66,15,22)*, [doi:10.5281/zenodo.23454170](https://doi.org/10.5281/zenodo.23454170).
 - The contact matrix, the switching family and a first version of the counting argument were found by GPT 6.3 Astra (OpenAI).
 - The independent audit, the lemma in the form of Section 2, the computations of Section 4, the verification scripts and a first draft of the note were produced with Claude Opus 5.5 (Anthropic).
+- A. Kovaľ's independent verification (two checkers, the rebuild from the text, the clique and coclique computations) was also carried out with Claude Opus 5.5 (Anthropic).
 
 ## License
 

@@ -163,6 +163,16 @@ def main():
             Az = lift(contacts(v, z))
             assert (Az @ Az == 200 * I868 + 10 * Az + 100 * J868).all()
         print(f'{v}: three random switchings A_z are strongly regular')
+    # the rotation direction matters: 1 -> 3 -> 2 -> 1 at layer 0 does not give S^2 = 5S + 50I
+    global ROT
+    keep, ROT = ROT, {1: 3, 3: 2, 2: 1}
+    try:
+        _, _, S = matrices('A')
+        assert not (S @ S == 50 * I651 + 5 * S).all()
+    except SystemExit:
+        pass
+    ROT = keep
+    print('the opposite rotation on layer 0 does not give S^2 = 5S + 50I')
     print('rebuild OK')
 
 

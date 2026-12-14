@@ -1,7 +1,13 @@
-"""Proposition 4.3: Q has exactly one clique of size 31 (layer 0), and the common neighborhood of
-sites 0 and 32 has clique number 19.  A 31-clique of Q is a Hoffman coclique of Kovaľ's graph K
-(217*11/77 = 31), so every site outside it has exactly 11 neighbors in it (in K); CP-SAT enumerates all
-0/1 solutions of these linear equations, with presolve on and off.  Needs ortools and python-igraph."""
+"""Proposition 4.3: Q has exactly one clique of size 31, layer 0 (sites 0..30).
+
+A 31-clique of Q is a coclique of size 31 in Kovaľ's graph K, which attains the Hoffman bound 217*11/77, so every
+site outside it has exactly 11 K-neighbors in it.  The 31 seven-cliques of K partition the sites, so such a coclique
+is a transversal of them.
+  1. Solver-free: depth-first search over the transversals, pruned by "no site has more than 11 K-neighbors in the
+     chosen set".
+  2. Second check: CP-SAT enumeration of the 0/1 solutions of the linear Hoffman conditions, presolve on and off.
+Needs numpy, python-igraph, ortools.
+"""
 import sys
 from pathlib import Path
 import numpy as np
@@ -14,6 +20,34 @@ from rebuild import matrices  # noqa: E402
 
 _, Q, _ = matrices('A')
 K = 1 - np.eye(217, dtype=np.int64) - Q
+cl = sorted(tuple(c) for c in ig.Graph.Adjacency(K.tolist(), mode='undirected').cliques(7, 7))
+assert len(cl) == 31 and sorted(x for c in cl for x in c) == list(range(217))
+
+nodes = [0]
+sols = []
+cnt = np.zeros(217, dtype=np.int64)
+
+
+def dfs(i, chosen):
+    nodes[0] += 1
+    if i == 31:
+        sols.append(sorted(chosen))
+        return
+    for p in cl[i]:
+        if any(K[p, q] for q in chosen):
+            continue
+        cnt[:] += K[p]
+        if not (cnt > 11).any():
+            chosen.append(p)
+            dfs(i + 1, chosen)
+            chosen.pop()
+        cnt[:] -= K[p]
+
+
+dfs(0, [])
+assert sols == [list(range(31))]
+print(f'transversal search: the only coclique of size 31 in K is layer 0 ({nodes[0]} nodes)')
+
 for presolve in (True, False):
     m = cp_model.CpModel()
     x = [m.NewBoolVar(f'x{p}') for p in range(217)]
@@ -37,12 +71,6 @@ for presolve in (True, False):
     sol.parameters.cp_model_presolve = presolve
     st = sol.Solve(m, cb)
     assert sol.StatusName(st) == 'OPTIMAL' and cb.sols == [list(range(31))], (sol.StatusName(st), len(cb.sols))
-    print(f'presolve {presolve}: search complete, the only 31-clique of Q is layer 0 (sites 0..30)')
-# check that every 31-clique of Q is such a Hoffman coclique of K: Hoffman bound for K is 31, tight cocliques
-# are exactly those with 11 neighbors from each outside vertex.  Direct check that layer 0 is a clique:
+    print(f'CP-SAT (presolve {presolve}): search complete, the only 31-clique of Q is layer 0')
 assert Q[:31, :31].sum() == 31 * 30
-N = [q for q in range(217) if Q[0, q] and Q[32, q]]
-w = ig.Graph.Adjacency(Q[np.ix_(N, N)].tolist(), mode='undirected').clique_number()
-assert Q[0, 32] == 1 and len(N) == 105 and w == 19
-print('sites 0 and 32 are adjacent in Q; their 105 common neighbors have clique number', w)
 print('cliques OK')
