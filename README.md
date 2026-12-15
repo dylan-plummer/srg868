@@ -1,6 +1,6 @@
 # Strongly regular graphs with parameters (868,300,110,100)
 
-Dylan Plummer and Anton Kovaľ. Draft, 14 December 2026.
+Dylan Plummer and Anton Kovaľ. Version 1.0, 15 December 2026.
 
 ## Results
 
