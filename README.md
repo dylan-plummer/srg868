@@ -1,6 +1,8 @@
 # Strongly regular graphs with parameters (868,300,110,100)
 
-Dylan Plummer and Anton Kovaľ. Version 1.0, 15 December 2026.
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25233831.svg)](https://doi.org/10.5281/zenodo.25233831)
+
+Dylan Plummer and Anton Kovaľ. Version 1.0, 15 December 2026. Archived at [doi:10.5281/zenodo.25233831](https://doi.org/10.5281/zenodo.25233831).
 
 ## Results
 

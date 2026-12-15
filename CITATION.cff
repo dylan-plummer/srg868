@@ -8,5 +8,7 @@ authors:
   - family-names: "Kovaľ"
     given-names: "Anton"
     orcid: "https://orcid.org/0009-0009-3182-6626"
+doi: 10.5281/zenodo.25233831
+date-released: 2026-12-15
 license: CC-BY-4.0
 repository-code: "https://github.com/dylan-plummer/srg868"
